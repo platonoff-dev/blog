@@ -1,62 +1,49 @@
-# Astro Starter Kit: Blog
+# platonoff.dev
+
+This repository contains my [personal site and blog](https://platonoff.dev). I use Astro to build static HTML and write posts in Markdown or MDX.
+
+## Run locally
+
+Use the Node.js version in [`.node-version`](.node-version). From the repository root, run
 
 ```sh
-npm create astro@latest -- --template blog
+npm ci
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Open [localhost:4321](http://localhost:4321) or the URL Astro prints if that port is busy.
 
-Features:
+## Edit the site
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and OpenGraph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+- [Homepage](src/pages/index.astro) contains the introduction and selected projects.
+- [About](src/pages/about.astro) covers my background and interests.
+- [Site settings](src/consts.ts) define the title, description and contact address.
 
-## 🚀 Project Structure
+## Write a post
 
-Inside of your Astro project, you'll see the following folders and files:
+Create `src/content/blog/` if it doesn't exist. Add a Markdown or MDX file there. For example, `src/content/blog/bytecode.md` becomes `/blog/bytecode/`.
 
-```text
-├── public/
-├── src/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+```md
+---
+title: "Reading a bytecode trace"
+description: "How my interpreter and virtual machine evaluate the same expression."
+pubDate: 2026-12-13
+---
+
+What happens when the VM evaluates `1 + 2 * 3`?
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+The [post schema](src/content.config.ts) also accepts `updatedDate` and `heroImage`. Put images in `public/` and use a path such as `/images/trace.png` for `public/images/trace.png`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+The first post makes the Blog link appear in the header. Every post appears on the homepage, in the blog index and in the [RSS feed](https://platonoff.dev/rss.xml). A future date won't hide a draft.
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+## Check the production build
 
-Any static assets, like images, can be placed in the `public/` directory.
+```sh
+npm run build
+npm run preview
+```
 
-## 🧞 Commands
+Astro writes the site to `dist/`. If there are no posts yet, the build may warn that the blog collection is empty.
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+The original theme was based on [Bear Blog](https://github.com/HermanMartinus/bearblog/).
