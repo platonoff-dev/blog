@@ -4,7 +4,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -20,10 +20,30 @@ const posts = (await getCollection('blog')).sort(
 		<Header />
 		<main>
 			<section class="intro">
-				<h1>Hey, I'm Anatolii</h1>
+				<h1>Hi, I'm Anatolii.</h1>
 				<p>
-					Software engineer writing about programming, tools, and things I learn along the way.
-					This is where I share ideas, solutions, and occasional deep dives into topics that interest me.
+					I'm a software engineer in Tbilisi, Georgia. At CloudLinux I work on
+					keeping customers' code isolated when their apps share a machine.
+				</p>
+				<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+			</section>
+
+			<section id="projects">
+				<h2>Selected projects</h2>
+				<p>
+					I wrote <a href="https://github.com/platonoff-dev/llc">llc</a> in Go to
+					learn how compilers work. I can run a program through the interpreter
+					or compile it to bytecode for a small virtual machine.
+				</p>
+				<p>
+					In <a href="https://github.com/platonoff-dev/gossip-glomers">gossip-glomers</a>,
+					I used Maelstrom to test how nodes broadcast messages and keep
+					distributed counters in sync.
+				</p>
+				<p>
+					<a href="https://github.com/platonoff-dev/yastack">yastack</a> is a
+					collection of skills I use with coding agents. I run the same tasks
+					with and without a skill to see what difference it makes.
 				</p>
 			</section>
 
@@ -48,8 +68,8 @@ const posts = (await getCollection('blog')).sort(
 </html>
 
 <style>
-	.intro {
-		margin-bottom: 3em;
+	section + section {
+		margin-top: 2.5em;
 	}
 	.intro h1 {
 		margin: 0 0 0.5em 0;
@@ -61,7 +81,7 @@ const posts = (await getCollection('blog')).sort(
 		max-width: 540px;
 		line-height: 1.6;
 	}
-	.posts h2 {
+	h2 {
 		margin: 0 0 1em 0;
 		font-size: 1.25em;
 	}

@@ -20,7 +20,7 @@ const posts = (await getCollection('blog')).sort(
 		<Header />
 		<main>
 			<h1>Blog</h1>
-			{posts.length === 0 && <p class="empty">No posts yet. Check back soon.</p>}
+			{posts.length === 0 && <p class="empty">I haven't published any posts yet. You can browse <a href="/#projects">my projects</a>.</p>}
 			{posts.length > 0 && (
 				<ul>
 					{posts.map((post) => (
@@ -60,7 +60,7 @@ const posts = (await getCollection('blog')).sort(
 	li:first-child {
 		border-top: 1px solid var(--border);
 	}
-	a {
+	li a {
 		display: flex;
 		flex-direction: column;
 		padding: 1em 0;
@@ -68,10 +68,10 @@ const posts = (await getCollection('blog')).sort(
 		text-decoration: none;
 		gap: 0.25em;
 	}
-	a:hover {
+	li a:hover {
 		text-decoration: none;
 	}
-	a:hover .title {
+	li a:hover .title {
 		color: var(--accent);
 	}
 	.title {
