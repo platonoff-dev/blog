@@ -2,26 +2,41 @@
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import { CONTACT_EMAIL, SITE_TITLE } from '../consts';
 ---
 
 <html lang="en">
 	<head>
-		<BaseHead title="About - Anatolii Platonov" description="About Anatolii Platonov" />
+		<BaseHead
+			title={`About - ${SITE_TITLE}`}
+			description="I work on runtime isolation at CloudLinux. Before that, I built serverless infrastructure at Gcore."
+		/>
 	</head>
 	<body>
 		<Header />
 		<main>
 			<h1>About me</h1>
 			<p>
-				Hi, I'm Anatolii Platonov — a software engineer passionate about building things
-				and understanding how they work under the hood.
+				I'm Anatolii Platonov, a senior software engineer at CloudLinux.
+				I live in Tbilisi, Georgia.
 			</p>
 			<p>
-				This blog is a place where I write about programming, share solutions to problems
-				I've encountered, and explore ideas in software engineering.
+				At Gcore I worked on a serverless platform that ran customers' code
+				on Kubernetes. Now I work on runtime isolation. One question I keep
+				coming back to is how much of that job the runtime should do and
+				how much to leave to the Linux kernel.
 			</p>
 			<p>
-				You can find me on
+				I like to learn by building small versions of the things I'm curious
+				about. That's how I ended up writing
+				<a href="https://github.com/platonoff-dev/llc">my own programming language</a>.
+			</p>
+			<p>
+				Outside work, I ride mountain bikes and snowboard. I also play Factorio.
+			</p>
+			<p>
+				Email me at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+				or find me on
 				<a href="https://github.com/platonoff-dev">GitHub</a>,
 				<a href="https://x.com/platonoff_devv">Twitter/X</a>, and
 				<a href="https://linkedin.com/in/platonoff-dev">LinkedIn</a>.
