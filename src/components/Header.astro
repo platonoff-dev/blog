@@ -12,6 +12,7 @@ const hasPosts = (await getCollection('blog')).length > 0;
 		<div class="nav-links">
 			{hasPosts && <HeaderLink href="/blog">Blog</HeaderLink>}
 			<HeaderLink href="/about">About</HeaderLink>
+			<a href="https://cv.platonoff.dev/" class="nav-link" target="_blank" rel="noopener noreferrer">CV</a>
 		</div>
 		<div class="social-links">
 			<a href="https://github.com/platonoff-dev" target="_blank" rel="noopener noreferrer">
@@ -57,6 +58,17 @@ const hasPosts = (await getCollection('blog')).length > 0;
 	.nav-links {
 		display: flex;
 		gap: 1.5em;
+	}
+	.nav-link {
+		color: var(--text-secondary);
+		font-weight: 500;
+		font-size: 0.95em;
+		text-decoration: none;
+		transition: color 0.15s;
+	}
+	.nav-link:hover {
+		color: var(--accent);
+		text-decoration: none;
 	}
 	.social-links {
 		display: flex;
